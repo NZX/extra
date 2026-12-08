@@ -75,7 +75,7 @@ class Multipart(Processor[MultipartOutput]):
 
     def start(self, headers: dict[str, str]) -> int:
         content_type = headers["Content-Type"]
-        self.boundary = f"--{content_type.split("boundary=", 1)[1]}".encode("ascii")
+        self.boundary = f"--{content_type.split('boundary=', 1)[1]}".encode("ascii")
         self.boundaryLength = len(self.boundary)
         self.line.reset(self.boundary)
         self.hasMore = True
